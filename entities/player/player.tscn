@@ -1,0 +1,26 @@
+[gd_scene load_steps=6 format=3 uid="uid://chqiud023xaq3"]
+
+[ext_resource type="Script" uid="uid://bevjx70kl36gb" path="res://entities/player/player.gd" id="1_abrql"]
+[ext_resource type="Texture2D" uid="uid://b4353l5465bs8" path="res://entities/player/player-medium.png" id="1_symyc"]
+[ext_resource type="PackedScene" uid="uid://chmqlx20sa53w" path="res://component/player_input_synchronizer_component.tscn" id="3_sglur"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_sglur"]
+properties/0/path = NodePath(".:global_position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_abrql"]
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_abrql")
+
+[node name="PlayerInputSynchronizerComponent" parent="." instance=ExtResource("3_sglur")]
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_sglur")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_symyc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_abrql")
