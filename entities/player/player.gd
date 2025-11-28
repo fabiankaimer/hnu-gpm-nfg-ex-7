@@ -9,5 +9,6 @@ func _ready() -> void:
 	player_input_synchronizer_component.set_multiplayer_authority(input_multiplayer_authority)
 
 func _process(delta: float) -> void:
-	velocity = player_input_synchronizer_component.movement_vector * 100
-	move_and_slide()
+	if is_multiplayer_authority():
+		velocity = player_input_synchronizer_component.movement_vector * 100
+		move_and_slide()
